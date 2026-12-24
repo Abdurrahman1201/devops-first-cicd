@@ -25,6 +25,13 @@ pipeline {
                 bat 'npm test'
             }
         }
+
+        stage('Docker Environment Check') {
+            steps {
+                bat 'where docker'
+                bat 'docker version'
+            }
+        }
     }
 
     post {
