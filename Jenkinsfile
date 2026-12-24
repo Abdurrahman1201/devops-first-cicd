@@ -26,10 +26,9 @@ pipeline {
             }
         }
 
-        stage('Docker Environment Check') {
+        stage('Docker Build') {
             steps {
-                bat 'where docker'
-                bat 'docker version'
+                bat 'docker build -t devops-first-cicd:v1 .'
             }
         }
     }
